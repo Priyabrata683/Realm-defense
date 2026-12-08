@@ -19,3 +19,4 @@ description: Run a multi-step task with an Opus planner, Haiku workers and Haiku
 <!-- The crew appends here. One line each: "<when> → <do this instead>". -->
 - Two workers running git commands at once race on .git/index.lock → put all git mv/add steps in one task; workers never stage or commit, the main session does.
 - A check script the planner writes → save it outside the repo (scratchpad) and give every verifier its own port.
+- Several tasks edit the same file → run them in sequence and commit after each PASS, so each verifier's diff holds only its own task.
