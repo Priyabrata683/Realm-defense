@@ -43,6 +43,8 @@ class Enemy {
   }
 
   update() {
+    if (this.health <= 0) return; // already killed: never moves or costs health
+
     if (this.pathIndex < pathPoints.length - 1) {
       const target = pathPoints[this.pathIndex + 1];
       const dx = target.x - this.position.x;
