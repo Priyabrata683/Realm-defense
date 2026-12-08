@@ -1,0 +1,27 @@
+# Realm Defense
+
+A browser tower-defense game in plain HTML, Tailwind (CDN) and canvas JavaScript.
+
+## How work runs here: planner + crew
+
+Any task bigger than a one-line fix uses the **crew** skill (`.claude/skills/crew/SKILL.md`):
+
+1. **planner** (Opus, extra-high effort) thinks: it reads the code and `memory/` and returns a plan of small, independent tasks, each with a check that proves it is done.
+2. **worker** agents (Haiku) do one task each, in parallel where tasks don't touch the same file.
+3. **verifier** agents (Haiku) check each task against its check. A task that fails goes back to a worker with the verifier's notes, at most 2 retries, then back to the planner.
+4. The main session merges the results and updates `memory/`.
+
+You pay the expensive model only to think; the cheap ones do the work.
+
+## Shared brain
+
+`memory/` is the one memory every agent reads before it starts:
+- `memory/context.md`: what this project is, its stack, its conventions
+- `memory/decisions.md`: decisions made and why (append, newest last)
+- `memory/lessons.md`: mistakes and fixes worth not repeating
+
+Planner and verifiers read all three. Workers get the relevant lines in their task brief.
+
+## Context budget
+
+Auto-compact triggers at 40% of the context window (`.claude/settings.json`), leaving the rest for big tasks.
