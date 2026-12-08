@@ -1,9 +1,9 @@
 # Context: Realm Defense
 
 - Browser tower-defense game: canvas 2D, plain JavaScript, Tailwind and Font Awesome from CDNs. No build step, no package.json.
-- Files are unusually named (as of the current commit):
-  - `README.md` holds the game's HTML page (it loads `main.js`).
-  - `Realm-defense-clone` holds the game's JavaScript, but has no extension, and no `main.js` exists, so the page as committed cannot load its script.
+- `index.html` is the page (loads `main.js`); `main.js` is the game; `README.md` describes the game and how to run it.
+- The HUD panel (`#healthDisplay`, `#moneyDisplay`, `#waveDisplay` in `index.html`) is updated by `drawUI()` in `main.js`.
 - Game state lives in globals at the top of the script: `enemies`, `towers`, `projectiles`, `money`, `health`, `wave`, `gameOver`; enemies follow `pathPoints`.
-- Project check: `node --check <the .js file>` for syntax; for behaviour, open the HTML in Chromium with Playwright and read console errors.
+- Project check: `node --check main.js` for syntax. Smoke check: a Playwright script that serves the repo with `python3 -m http.server`, aborts non-local (CDN) requests, fails on page errors or console errors from 127.0.0.1, and asserts that enemies move, a click places a tower (-$50) and the HUD matches the game state.
+- Known gameplay bugs, not fixed yet: waves can overlap when towers clear a wave before the next enemy spawns; the first wave shows as "Wave: 2"; clicks still place towers after game over, and towers can go on the path; an enemy killed on the last path point still costs 1 health.
 - Keep the game original: its own art, names and levels, not a copy of another game's.

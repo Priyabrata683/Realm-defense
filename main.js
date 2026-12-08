@@ -3,6 +3,11 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
+// HUD elements in the page's #uiPanel
+const healthEl = document.getElementById('healthDisplay');
+const moneyEl = document.getElementById('moneyDisplay');
+const waveEl = document.getElementById('waveDisplay');
+
 const GAME_WIDTH = canvas.width;
 const GAME_HEIGHT = canvas.height;
 
@@ -207,13 +212,11 @@ function drawPath() {
   ctx.stroke();
 }
 
-// Draw UI
+// Draw UI: write the live values into the page's HUD panel
 function drawUI() {
-  ctx.fillStyle = 'white';
-  ctx.font = '20px Roboto, sans-serif';
-  ctx.fillText(`Health: ${health}`, 10, 30);
-  ctx.fillText(`Money: $${money}`, 10, 60);
-  ctx.fillText(`Wave: ${wave}`, 10, 90);
+  healthEl.textContent = `Health: ${health}`;
+  moneyEl.textContent = `Money: $${money}`;
+  waveEl.textContent = `Wave: ${wave}`;
 }
 
 // Spawn a wave of enemies
