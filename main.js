@@ -19,6 +19,7 @@ let money = 100;
 let health = 10;
 let wave = 1;
 let gameOver = false;
+let enemiesToSpawn = 0; // enemies of the current wave not spawned yet
 
 // Enemy path points
 const pathPoints = [
@@ -188,7 +189,8 @@ function gameLoop() {
 
   drawUI();
 
-  if (enemies.length === 0) {
+  if (enemies.length === 0 && enemiesToSpawn === 0) {
+    wave++;
     spawnWave();
   }
 
@@ -221,12 +223,13 @@ function drawUI() {
 
 // Spawn a wave of enemies
 function spawnWave() {
+  enemiesToSpawn = wave + 2;
   for (let i = 0; i < wave + 2; i++) {
     setTimeout(() => {
       enemies.push(new Enemy());
+      enemiesToSpawn--;
     }, i * 1000);
   }
-  wave++;
 }
 
 // Handle canvas click to place towers
