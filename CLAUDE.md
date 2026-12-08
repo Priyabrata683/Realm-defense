@@ -13,6 +13,12 @@ Any task bigger than a one-line fix uses the **crew** skill (`.claude/skills/cre
 
 You pay the expensive model only to think; the cheap ones do the work.
 
+## Models: who does what
+
+- **Main session: Sonnet, with Opus as advisor** (`.claude/settings.json`: `model`, `advisorModel`). Sonnet writes code and runs the crew. Claude calls the Opus advisor when it needs to plan, gets stuck on a recurring error, or wants a review before finishing. The advisor is experimental: Claude Code shows "Advisor Tool (experimental) is on". Use `/advisor off` to turn it off for yourself, or `claude --model opus` for a session that needs Opus throughout.
+- **Searching and reading: Haiku** (`.claude/agents/explore.md` overrides the built-in Explore agent).
+- **Crew:** planner on Opus (extra-high effort); workers and verifiers on Haiku.
+
 ## Shared brain
 
 `memory/` is the one memory every agent reads before it starts:
