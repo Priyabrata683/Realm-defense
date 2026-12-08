@@ -232,13 +232,36 @@ function spawnWave() {
   }
 }
 
+// Shortest distance from point (px, py) to the line segment a-b
+function distanceToSegment(px, py, a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const lengthSq = dx * dx + dy * dy;
+  let t = lengthSq === 0 ? 0 : ((px - a.x) * dx + (py - a.y) * dy) / lengthSq;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (a.x + t * dx), py - (a.y + t * dy));
+}
+
+// A tower may not overlap the path: its centre must be at least
+// 30px (path half-width 10 + tower radius 20) from every path segment.
+function isOnPath(x, y) {
+  for (let i = 1; i < pathPoints.length; i++) {
+    if (distanceToSegment(x, y, pathPoints[i - 1], pathPoints[i]) < 30) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // Handle canvas click to place towers
 canvas.addEventListener('click', (e) => {
+  if (gameOver) return;
+
   const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
-  if (money >= 50) {
+  if (money >= 50 && !isOnPath(x, y)) {
     towers.push(new Tower(x, y));
     money -= 50;
   }
