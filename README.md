@@ -1,63 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Realm Defense Clone</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Roboto', sans-serif;
-    }
-    #gameContainer {
-      position: relative;
-      width: 800px;
-      margin: 0 auto;
-    }
-    #gameCanvas {
-      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80') no-repeat center center;
-      background-size: cover;
-      border-radius: 0.5rem;
-      box-shadow: 0 10px 15px rgba(0,0,0,0.5);
-    }
-    #uiPanel {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(0,0,0,0.6);
-      padding: 10px 15px;
-      border-radius: 0.5rem;
-      font-size: 16px;
-      color: white;
-      font-weight: 700;
-      user-select: none;
-      width: 180px;
-    }
-    #uiPanel div {
-      margin-bottom: 8px;
-    }
-  </style>
-</head>
-<body class="bg-gray-900 text-white min-h-screen flex flex-col">
-  <header class="p-4 bg-gray-800 shadow-md text-center text-2xl font-bold">
-    Realm Defense Clone
-  </header>
-  <main class="flex-grow flex justify-center items-center p-4">
-    <div id="gameContainer">
-      <canvas id="gameCanvas" width="800" height="600"></canvas>
-      <div id="uiPanel">
-        <div id="healthDisplay">Health: 10</div>
-        <div id="moneyDisplay">Money: $100</div>
-        <div id="waveDisplay">Wave: 1</div>
-        <div>Click canvas to place tower ($50)</div>
-      </div>
-    </div>
-  </main>
-  <footer class="p-4 bg-gray-800 text-center text-sm text-gray-400">
-    &copy; 2024 Realm Defense Clone
-  </footer>
-  <script src="main.js"></script>
-</body>
-</html>
+# Lantern Keep
+
+An original tower defense game that runs in any browser. Shadow creatures march through a night forest toward the last lantern. Build towers on the glowing stones to keep the light burning.
+
+No build step and no dependencies: open `index.html` in a browser to play.
+
+## How to play
+
+- Click a glowing stone to build a tower. Click a tower to upgrade or sell it.
+- Press **Start wave** when you're ready. Calling the next wave early gives bonus gold.
+- Each shadow that reaches the lantern dims it. When it goes dark, the game is over.
+- Every 5th wave brings a Gloom Titan.
+
+Keys: `1` `2` `3` build the chosen tower on the selected stone, `Space` calls the next wave, `F` toggles 2x speed, `P` or `Esc` pauses, `M` toggles sound.
+
+### Towers
+
+| Tower | Cost | Role |
+| --- | --- | --- |
+| Spark Spire | 50 | Fast bolts at one target |
+| Frost Bell | 70 | Pulse that damages and slows everything nearby |
+| Ember Mortar | 100 | Slow lobbed shells with splash damage |
+
+Each tower upgrades twice. Selling refunds 70% of what you spent.
+
+### Enemies
+
+Shades (basic), Wisps (fast, fragile), Golems (slow, armored) and the Gloom Titan boss. Waves never end, they just get harder. Your best wave is saved in the browser.
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html`, `style.css`, `game.js` | The whole game |
+| `covers/` | Cover images in the three sizes CrazyGames asks for |
+| `tools/package.sh` | Builds `dist/lantern-keep.zip` for upload |
+| `tools/make-covers.js` | Re-renders the covers from the game (needs Playwright) |
+
+## Publishing on CrazyGames
+
+1. Run `./tools/package.sh` to make `dist/lantern-keep.zip`.
+2. Go to [developer.crazygames.com](https://developer.crazygames.com/), sign in, and choose to submit a game.
+3. Upload the zip, the three images in `covers/`, a name, a description and the controls above.
+4. CrazyGames also asks for short preview videos (landscape and portrait). Record a few seconds of gameplay for those.
+
+The game already loads the CrazyGames HTML5 SDK and reports when gameplay starts and stops, and calls `happytime` when a boss falls. The SDK is optional for Basic Launch, and the game works the same if it doesn't load. Ads only switch on after a Full Launch. See the [requirements](https://docs.crazygames.com/requirements/intro/).
