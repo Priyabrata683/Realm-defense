@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Run a multi-step task with an Opus planner, Haiku workers and Haiku verifiers. Use for any change bigger than a one-line fix, or when the user says "crew", "god mode" or "planner".
+description: Run a multi-step task with an Opus planner, Haiku workers and Haiku verifiers. Use for a change across several files, or when the user says "crew", "god mode" or "planner".
 ---
 
 # Crew: plan with Opus, build with Haiku, verify every task
