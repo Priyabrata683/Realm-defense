@@ -19,6 +19,15 @@ You pay the expensive model only to think; the cheap ones do the work.
 - **Searching and reading: Haiku** (`.claude/agents/explore.md` overrides the built-in Explore agent).
 - **Crew:** planner on Opus (extra-high effort); workers and verifiers on Haiku.
 
+## UI/UX Pro Max plugin
+
+`.claude/settings.json` enables the **UI/UX Pro Max** plugin ([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT). Claude Code installs it from GitHub the first time you open the repo. It adds 7 skills: `ui-ux-pro-max` (searchable styles, palettes, font pairings, UX and accessibility rules, stack guides including Three.js), `design`, `design-system`, `ui-styling`, `brand`, `banner-design` and `slides`. It adds no hooks or MCP servers.
+
+- Use it as a reference when designing, building or reviewing UI: contrast, focus, reduced motion, layout, colour.
+- **It's guidance, not a mandate.** Keep this project's existing look; don't restyle anything that wasn't asked for (see Surgical Changes below).
+- The `design` skill's logo generator calls outside AI image services, and `ui-styling` can run `npx shadcn`. Use either only when asked.
+- It follows the repo's latest release (not pinned). `claude plugin marketplace update ui-ux-pro-max-skill` refreshes it.
+
 ## Coding guidelines
 
 From [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), based on Andrej Karpathy's notes on LLM coding mistakes. Copied word for word, at commit 2c60614. Where they and the project rules above disagree, the project rules win.
